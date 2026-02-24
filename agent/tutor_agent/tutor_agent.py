@@ -22,7 +22,7 @@ class ProblemItem(BaseModel):
 
 
 class ProblemCollection(BaseModel):
-    sample_problems: list[ProblemItem] = Field(description="The collection of problems")
+    problems: list[ProblemItem] = Field(description="The collection of problems")
 
 
 _problem_generator_agent = LlmAgent(

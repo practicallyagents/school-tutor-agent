@@ -26,7 +26,7 @@ export function ProblemItemCard({ problem }: ProblemItemCardProps) {
 
       <div className="flex items-center gap-3">
         {problem.svg_hints?.map((hint, index) => (
-          <img key={index} src={hint} alt="SVG hint" className="w-full h-full object-contain" />
+          <div key={index} dangerouslySetInnerHTML={{ __html: hint }} />
         ))}
       </div>
 

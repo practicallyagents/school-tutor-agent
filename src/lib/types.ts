@@ -7,5 +7,7 @@ export interface ProblemItem {
 
 // State of the agent, make sure this aligns with your agent's state.
 export type AgentState = {
-  sample_problems: ProblemItem[];
+  sample_problems: {
+    problems: ProblemItem[];
+  };
 }

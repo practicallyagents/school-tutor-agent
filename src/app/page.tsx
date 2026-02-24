@@ -12,6 +12,7 @@ import {
 } from "@copilotkit/react-core";
 import { CopilotKitCSSProperties, CopilotSidebar } from "@copilotkit/react-ui";
 import { useState } from "react";
+import { ErrorBoundary } from "@/components/error-boundary";
 
 export default function CopilotKitPage() {
   const [themeColor, setThemeColor] = useState("#6366f1");
@@ -47,29 +48,14 @@ export default function CopilotKitPage() {
         }}
         suggestions={[
           {
-            title: "Generative UI",
-            message: "Get the weather in San Francisco.",
-          },
-          {
-            title: "Frontend Tools",
-            message: "Set the theme to green.",
-          },
-          {
-            title: "Write Agent State",
-            message: "Add a proverb about AI.",
-          },
-          {
-            title: "Update Agent State",
-            message:
-              "Please remove 1 random proverb from the list if there are any.",
-          },
-          {
-            title: "Read Agent State",
-            message: "What are the proverbs?",
+            title: "Geometry Problems",
+            message: "My 9yo has geometry test. Naming 2D shapes.",
           },
         ]}
       >
-        <YourMainContent themeColor={themeColor} />
+        <ErrorBoundary>
+          <YourMainContent themeColor={themeColor} />
+        </ErrorBoundary>
       </CopilotSidebar>
     </main>
   );
@@ -80,38 +66,40 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
   const { state, setState } = useCoAgent<AgentState>({
     name: "tutor",
     initialState: {
-      sample_problems: [
-        {
-          question: "What is 8 x 9?",
-          correct_answer: "72",
-          answer_type: "integer",
-        },
-        {
-          question: "What is 56 ÷ 7?",
-          correct_answer: "8",
-          answer_type: "integer",
-        },
-        {
-          question: "What is 11 x 12?",
-          correct_answer: "132",
-          answer_type: "integer",
-        },
-      ],
+      sample_problems: {
+        problems: [
+          {
+            question: "What is 8 x 9?",
+            correct_answer: "72",
+            answer_type: "integer",
+          },
+          {
+            question: "What is 56 ÷ 7?",
+            correct_answer: "8",
+            answer_type: "integer",
+          },
+          {
+            question: "What is 11 x 12?",
+            correct_answer: "132",
+            answer_type: "integer",
+          },
+        ],
+      },
     },
   });
 
   //🪁 Generative UI: https://docs.copilotkit.ai/adk/generative-ui
-  useRenderToolCall(
-    {
-      name: "get_weather",
-      description: "Get the weather for a given location.",
-      parameters: [{ name: "location", type: "string", required: true }],
-      render: ({ args, result }) => {
-        return <WeatherCard location={args.location} themeColor={themeColor} />;
-      },
-    },
-    [themeColor],
-  );
+  // useRenderToolCall(
+  //   {
+  //     name: "get_weather",
+  //     description: "Get the weather for a given location.",
+  //     parameters: [{ name: "location", type: "string", required: true }],
+  //     render: ({ args, result }) => {
+  //       return <WeatherCard location={args.location} themeColor={themeColor} />;
+  //     },
+  //   },
+  //   [themeColor],
+  // );
 
   console.log(state);
 
@@ -120,10 +108,9 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
       style={{ backgroundColor: themeColor }}
       className="h-screen flex justify-center items-center flex-col transition-colors duration-300"
     >
-      {state &&
-        state.sample_problems?.map((problem) => (
-          <ProblemItemCard key={problem.question} problem={problem} />
-        ))}
+      {state.sample_problems?.problems?.map((problem) => (
+        <ProblemItemCard key={problem.question} problem={problem} />
+      ))}
     </div>
   );
 }
