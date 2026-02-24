@@ -1,7 +1,7 @@
 "use client";
 
-import { ProverbsCard } from "@/components/proverbs";
 import { WeatherCard } from "@/components/weather";
+import { ProblemItemCard } from "@/components/problem-item";
 import { AgentState } from "@/lib/types";
 import {
   useCoAgent,
@@ -17,19 +17,19 @@ export default function CopilotKitPage() {
   const [themeColor, setThemeColor] = useState("#6366f1");
 
   // 🪁 Frontend Actions: https://docs.copilotkit.ai/adk/frontend-actions
-  useFrontendTool({
-    name: "setThemeColor",
-    parameters: [
-      {
-        name: "themeColor",
-        description: "The theme color to set. Make sure to pick nice colors.",
-        required: true,
-      },
-    ],
-    handler({ themeColor }) {
-      setThemeColor(themeColor);
-    },
-  });
+  // useFrontendTool({
+  //   name: "setThemeColor",
+  //   parameters: [
+  //     {
+  //       name: "themeColor",
+  //       description: "The theme color to set. Make sure to pick nice colors.",
+  //       required: true,
+  //     },
+  //   ],
+  //   handler({ themeColor }) {
+  //     setThemeColor(themeColor);
+  //   },
+  // });
 
   return (
     <main
@@ -78,10 +78,24 @@ export default function CopilotKitPage() {
 function YourMainContent({ themeColor }: { themeColor: string }) {
   // 🪁 Shared State: https://docs.copilotkit.ai/adk/shared-state
   const { state, setState } = useCoAgent<AgentState>({
-    name: "my_agent",
+    name: "tutor",
     initialState: {
-      proverbs: [
-        "CopilotKit may be new, but its the best thing since sliced bread.",
+      sample_problems: [
+        {
+          question: "What is 8 x 9?",
+          correct_answer: "72",
+          answer_type: "integer",
+        },
+        {
+          question: "What is 56 ÷ 7?",
+          correct_answer: "8",
+          answer_type: "integer",
+        },
+        {
+          question: "What is 11 x 12?",
+          correct_answer: "132",
+          answer_type: "integer",
+        },
       ],
     },
   });
@@ -99,12 +113,17 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
     [themeColor],
   );
 
+  console.log(state);
+
   return (
     <div
       style={{ backgroundColor: themeColor }}
       className="h-screen flex justify-center items-center flex-col transition-colors duration-300"
     >
-      <ProverbsCard state={state} setState={setState} />
+      {state &&
+        state.sample_problems?.map((problem) => (
+          <ProblemItemCard key={problem.question} problem={problem} />
+        ))}
     </div>
   );
 }
