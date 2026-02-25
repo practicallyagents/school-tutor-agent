@@ -101,8 +101,6 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
   //   [themeColor],
   // );
 
-  console.log(state);
-
   return (
     <div
       style={{ backgroundColor: themeColor }}
