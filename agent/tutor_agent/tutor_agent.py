@@ -78,5 +78,4 @@ tutor_agent = LlmAgent(
     """
     ),
     tools=[_problem_generator_tool, _save_topic_statement],
-    # sub_agents=[_problem_generator_agent],
 )

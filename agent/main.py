@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-from typing import Dict, Optional
 
 from ag_ui_adk import ADKAgent, add_adk_fastapi_endpoint
 from dotenv import load_dotenv

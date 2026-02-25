@@ -1,36 +1,14 @@
 "use client";
 
-import { WeatherCard } from "@/components/weather";
 import { ProblemItemCard } from "@/components/problem-item";
 import { AgentState } from "@/lib/types";
-import {
-  useCoAgent,
-  useDefaultTool,
-  useFrontendTool,
-  useHumanInTheLoop,
-  useRenderToolCall,
-} from "@copilotkit/react-core";
+import { useCoAgent } from "@copilotkit/react-core";
 import { CopilotKitCSSProperties, CopilotSidebar } from "@copilotkit/react-ui";
 import { useState, useEffect, useRef } from "react";
 import { ErrorBoundary } from "@/components/error-boundary";
 
 export default function CopilotKitPage() {
   const [themeColor, setThemeColor] = useState("#6366f1");
-
-  // 🪁 Frontend Actions: https://docs.copilotkit.ai/adk/frontend-actions
-  // useFrontendTool({
-  //   name: "setThemeColor",
-  //   parameters: [
-  //     {
-  //       name: "themeColor",
-  //       description: "The theme color to set. Make sure to pick nice colors.",
-  //       required: true,
-  //     },
-  //   ],
-  //   handler({ themeColor }) {
-  //     setThemeColor(themeColor);
-  //   },
-  // });
 
   return (
     <main
@@ -67,23 +45,7 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
     name: "tutor",
     initialState: {
       sample_problems: {
-        problems: [
-          // {
-          //   question: "What is 8 x 9?",
-          //   correct_answer: "72",
-          //   answer_type: "integer",
-          // },
-          // {
-          //   question: "What is 56 ÷ 7?",
-          //   correct_answer: "8",
-          //   answer_type: "integer",
-          // },
-          // {
-          //   question: "What is 11 x 12?",
-          //   correct_answer: "132",
-          //   answer_type: "integer",
-          // },
-        ],
+        problems: [],
       },
     },
   });
@@ -97,19 +59,6 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
       setCurrentIndex(0);
     }
   }, [state.sample_problems?.problems]);
-
-  //🪁 Generative UI: https://docs.copilotkit.ai/adk/generative-ui
-  // useRenderToolCall(
-  //   {
-  //     name: "get_weather",
-  //     description: "Get the weather for a given location.",
-  //     parameters: [{ name: "location", type: "string", required: true }],
-  //     render: ({ args, result }) => {
-  //       return <WeatherCard location={args.location} themeColor={themeColor} />;
-  //     },
-  //   },
-  //   [themeColor],
-  // );
 
   const problems = state.sample_problems?.problems ?? [];
   const allDone = currentIndex >= problems.length;
