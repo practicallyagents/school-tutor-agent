@@ -5,16 +5,21 @@ import { ProblemItem } from "@/lib/types";
 
 export interface ProblemItemCardProps {
   problem: ProblemItem;
+  onSolved?: () => void;
 }
 
-export function ProblemItemCard({ problem }: ProblemItemCardProps) {
+export function ProblemItemCard({ problem, onSolved }: ProblemItemCardProps) {
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
 
   const handleSubmit = () => {
     const normalizedAnswer = answer.trim().toLowerCase();
     const normalizedCorrect = problem.correct_answer.trim().toLowerCase();
-    setFeedback(normalizedAnswer === normalizedCorrect ? "correct" : "incorrect");
+    const isCorrect = normalizedAnswer === normalizedCorrect;
+    setFeedback(isCorrect ? "correct" : "incorrect");
+    if (isCorrect) {
+      onSolved?.();
+    }
   };
 
   const inputType = problem.answer_type === "number" || problem.answer_type === "integer" ? "number" : "text";

@@ -11,7 +11,7 @@ import {
   useRenderToolCall,
 } from "@copilotkit/react-core";
 import { CopilotKitCSSProperties, CopilotSidebar } from "@copilotkit/react-ui";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ErrorBoundary } from "@/components/error-boundary";
 
 export default function CopilotKitPage() {
@@ -88,6 +88,16 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
     },
   });
 
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const problemsRef = useRef(state.sample_problems?.problems);
+
+  useEffect(() => {
+    if (state.sample_problems?.problems !== problemsRef.current) {
+      problemsRef.current = state.sample_problems?.problems;
+      setCurrentIndex(0);
+    }
+  }, [state.sample_problems?.problems]);
+
   //🪁 Generative UI: https://docs.copilotkit.ai/adk/generative-ui
   // useRenderToolCall(
   //   {
@@ -101,14 +111,31 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
   //   [themeColor],
   // );
 
+  const problems = state.sample_problems?.problems ?? [];
+  const allDone = currentIndex >= problems.length;
+
   return (
     <div
       style={{ backgroundColor: themeColor }}
-      className="h-screen flex justify-center items-center flex-col transition-colors duration-300 overflow-y-auto"
+      className="h-screen flex justify-center items-center flex-col transition-colors duration-300 overflow-y-auto gap-4"
     >
-      {state.sample_problems?.problems?.map((problem) => (
-        <ProblemItemCard key={problem.question} problem={problem} />
-      ))}
+      {allDone ? (
+        <div className="bg-white/20 backdrop-blur-md p-8 rounded-xl shadow-xl text-center">
+          <p className="text-white text-2xl font-bold mb-2">All done!</p>
+          <p className="text-white/80">You completed all {problems.length} problems.</p>
+        </div>
+      ) : (
+        <>
+          <p className="text-white/70 text-sm font-medium">
+            Problem {currentIndex + 1} of {problems.length}
+          </p>
+          <ProblemItemCard
+            key={currentIndex}
+            problem={problems[currentIndex]}
+            onSolved={() => setCurrentIndex((i) => i + 1)}
+          />
+        </>
+      )}
     </div>
   );
 }
