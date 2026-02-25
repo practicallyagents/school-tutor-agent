@@ -10,7 +10,9 @@ export interface ProblemItemCardProps {
 
 export function ProblemItemCard({ problem, onSolved }: ProblemItemCardProps) {
   const [answer, setAnswer] = useState("");
-  const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
+  const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(
+    null,
+  );
 
   const handleSubmit = () => {
     const normalizedAnswer = answer.trim().toLowerCase();
@@ -22,7 +24,10 @@ export function ProblemItemCard({ problem, onSolved }: ProblemItemCardProps) {
     }
   };
 
-  const inputType = problem.answer_type === "number" || problem.answer_type === "integer" ? "number" : "text";
+  const inputType =
+    problem.answer_type === "number" || problem.answer_type === "integer"
+      ? "number"
+      : "text";
   const isBoolean = problem.answer_type === "boolean";
 
   return (
@@ -30,7 +35,7 @@ export function ProblemItemCard({ problem, onSolved }: ProblemItemCardProps) {
       <p className="text-white text-lg font-medium mb-4">{problem.question}</p>
 
       <div className="flex items-center gap-3">
-        {problem.svg_hints?.map((hint, index) => (
+        {(problem.svg_hints || []).filter(Boolean).map((hint, index) => (
           <div key={index} dangerouslySetInnerHTML={{ __html: hint }} />
         ))}
       </div>
@@ -71,8 +76,12 @@ export function ProblemItemCard({ problem, onSolved }: ProblemItemCardProps) {
       </div>
 
       {feedback && (
-        <p className={`mt-3 font-medium ${feedback === "correct" ? "text-green-300" : "text-red-300"}`}>
-          {feedback === "correct" ? "Correct!" : `Incorrect. The answer is: ${problem.correct_answer}`}
+        <p
+          className={`mt-3 font-medium ${feedback === "correct" ? "text-green-300" : "text-red-300"}`}
+        >
+          {feedback === "correct"
+            ? "Correct!"
+            : `Incorrect. The answer is: ${problem.correct_answer}`}
         </p>
       )}
     </div>
