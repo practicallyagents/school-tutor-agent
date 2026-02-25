@@ -104,7 +104,7 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
   return (
     <div
       style={{ backgroundColor: themeColor }}
-      className="h-screen flex justify-center items-center flex-col transition-colors duration-300"
+      className="h-screen flex justify-center items-center flex-col transition-colors duration-300 overflow-y-auto"
     >
       {state.sample_problems?.problems?.map((problem) => (
         <ProblemItemCard key={problem.question} problem={problem} />
