@@ -31,7 +31,7 @@ export function ProblemItemCard({ problem, onSolved }: ProblemItemCardProps) {
   const isBoolean = problem.answer_type === "boolean";
 
   return (
-    <div className="bg-white/20 backdrop-blur-md p-6 rounded-xl shadow-xl w-full">
+    <div className="bg-white/20 backdrop-blur-md p-6 rounded-xl shadow-xl w-full max-w-lg">
       <p className="text-white text-lg font-medium mb-4">{problem.question}</p>
 
       <div className="flex items-center gap-3">

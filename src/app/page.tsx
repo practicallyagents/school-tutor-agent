@@ -49,7 +49,7 @@ export default function CopilotKitPage() {
         suggestions={[
           {
             title: "Geometry Problems",
-            message: "My 9yo has geometry test. Naming 2D shapes.",
+            message: "My 9yo has geometry test. It's mostly about recognizing and naming 2D shapes.",
           },
         ]}
       >
@@ -68,21 +68,21 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
     initialState: {
       sample_problems: {
         problems: [
-          {
-            question: "What is 8 x 9?",
-            correct_answer: "72",
-            answer_type: "integer",
-          },
-          {
-            question: "What is 56 ÷ 7?",
-            correct_answer: "8",
-            answer_type: "integer",
-          },
-          {
-            question: "What is 11 x 12?",
-            correct_answer: "132",
-            answer_type: "integer",
-          },
+          // {
+          //   question: "What is 8 x 9?",
+          //   correct_answer: "72",
+          //   answer_type: "integer",
+          // },
+          // {
+          //   question: "What is 56 ÷ 7?",
+          //   correct_answer: "8",
+          //   answer_type: "integer",
+          // },
+          // {
+          //   question: "What is 11 x 12?",
+          //   correct_answer: "132",
+          //   answer_type: "integer",
+          // },
         ],
       },
     },
@@ -117,7 +117,7 @@ function YourMainContent({ themeColor }: { themeColor: string }) {
   return (
     <div
       style={{ backgroundColor: themeColor }}
-      className="h-screen flex justify-center items-center flex-col transition-colors duration-300 overflow-y-auto gap-4"
+      className="h-screen flex justify-center items-center flex-col transition-colors duration-300 overflow-y-auto gap-4 px-6"
     >
       {allDone ? (
         <div className="bg-white/20 backdrop-blur-md p-8 rounded-xl shadow-xl text-center">
