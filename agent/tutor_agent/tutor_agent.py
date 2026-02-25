@@ -1,5 +1,5 @@
 from google.adk.agents import LlmAgent
-from google.adk.tools import agent_tool
+from google.adk.tools import agent_tool, ToolContext
 from pydantic import BaseModel, Field
 from typing import Optional
 from textwrap import dedent
@@ -25,6 +25,12 @@ class ProblemCollection(BaseModel):
     problems: list[ProblemItem] = Field(description="The collection of problems")
 
 
+def _save_topic_statement(topic_statement: str, tool_context: ToolContext):
+    """Save the topic statement to the state"""
+
+    tool_context.state[TOPIC_STATEMENT_KEY] = topic_statement
+
+
 _problem_generator_agent = LlmAgent(
     name="ProblemGeneratorAgent",
     model="gemini-3-flash-preview",
@@ -33,6 +39,8 @@ _problem_generator_agent = LlmAgent(
         You are a helpful problem generator assistant.
         You are given a topic and you need to generate a collection of problems related
         to the topic.
+
+        The topic statement is: {topic_statement}
 
         The problems should be diverse and cover a range of difficulty levels unless
         stated otherwise.
@@ -58,13 +66,17 @@ tutor_agent = LlmAgent(
         - Understand the level of the student
         - Understand the scope of the topic
 
-        Once you have a clear understanding of the topic, you can:
+        Once you have a clear understanding of the topic and requirements,
+        save it to the state usin the _save_topic_statement tool. Make sure to include
+        the detailed description of the topic and requirements.
+        
+        Then you can:
         
         1. use the ProblemGeneratorAgent to generate a 3 sample problems related to the topic.
         2. confirm with the user if that's the right direction, if not, you can ask for clarification or adjust the scope of the topic.
         3. if the user is happy with the problems, generate 10 more
     """
     ),
-    tools=[_problem_generator_tool],
+    tools=[_problem_generator_tool, _save_topic_statement],
     # sub_agents=[_problem_generator_agent],
 )
