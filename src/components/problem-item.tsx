@@ -62,6 +62,9 @@ export function ProblemItemCard({ problem, onSolved }: ProblemItemCardProps) {
               setAnswer(e.target.value);
               setFeedback(null);
             }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSubmit();
+            }}
             placeholder="Your answer..."
             className="flex-1 bg-white/15 text-white placeholder-white/50 px-4 py-2 rounded-lg outline-none focus:ring-2 focus:ring-white/40"
           />
